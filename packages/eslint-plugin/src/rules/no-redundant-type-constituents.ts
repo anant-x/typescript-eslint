@@ -511,10 +511,15 @@ export default createRule({
           }
         }
 
-        // For each type node that had at least one overridden literal,
-        // group those literals by their primitive type,
-        // then report each primitive type with all its literals
+        // A node that contributes any non-redundant type is not redundant.
         for (const [typeNode, typeFlagsWithText] of overriddenTypeNodes) {
+          if (
+            typeFlagsWithText.length !==
+            getTypeNodeTypePartFlagsCached(typeNode).length
+          ) {
+            continue;
+          }
+
           const grouped = arrayGroupByToMap(
             typeFlagsWithText,
             pair => pair.primitiveTypeFlag,

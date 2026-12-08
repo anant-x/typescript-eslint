@@ -9,6 +9,15 @@ ruleTester.run('no-redundant-type-constituents', rule, {
   },
   valid: [
     `
+type Mixed = string[] | 'short';
+type Primitive = string | null;
+type Combined = Mixed | Primitive;
+    `,
+    `
+type Mixed = 'short' | 42;
+type Combined = string | Mixed;
+    `,
+    `
 type T = any;
 type U = T;
     `,

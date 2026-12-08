@@ -511,11 +511,12 @@ export default createRule({
           }
         }
 
-        // A node that contributes any non-redundant type is not redundant.
+        // Do not flag an entire alias if it still contributes a type.
         for (const [typeNode, typeFlagsWithText] of overriddenTypeNodes) {
           if (
+            typeNode.type === AST_NODE_TYPES.TSTypeReference &&
             typeFlagsWithText.length !==
-            getTypeNodeTypePartFlagsCached(typeNode).length
+              getTypeNodeTypePartFlagsCached(typeNode).length
           ) {
             continue;
           }
